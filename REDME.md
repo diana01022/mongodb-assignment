@@ -1,87 +1,56 @@
+# MongoDB e-poe andmebaas
 
-# MongoDB E-commerce Database Assignment
+**Autor:** Diana Bohutska
 
-## Author
-Diana Bohutska
+## 1. Projekti kirjeldus
 
-## Description
-This project is an e-commerce database created using MongoDB.
-It contains 20 products divided into four categories:
-- 5 laptops
-- 5 phones
-- 5 clothing items
-- 5 books
+Lõin MongoDB abil e-poe andmebaasi nimega `ecommerce`. See sisaldab 20 toodet neljast kategooriast: sülearvutid, telefonid, riided ja raamatud.
 
-## Technologies Used
+## 2. Kasutatud tehnoloogiad
+
 - MongoDB
-- Docker
 - MongoDB Shell (mongosh)
-- MongoDB Compass
+- Docker Desktop
 - JavaScript
 
-## How to Run
+## 3. Käivitamisjuhis
 
-1. Start Docker Desktop.
-2. Start the MongoDB container.
-3. Open MongoDB Shell using `mongosh`.
-4. Switch to the database:
+1. Käivita Docker Desktop ja MongoDB konteiner.
+2. Ava terminal ja käivita `mongosh`.
+3. Vali andmebaas käsuga `use ecommerce`.
+4. Andmete lisamiseks käivita `seed.js`.
+5. Päringute tegemiseks käivita `queries.js`.
 
-```javascript
-use ecommerce
-```
+## 4. Testide tulemused
 
-5. Run the commands from `seed.js` to insert the products.
-6. Run the queries from `queries.js` to search, update and delete products.
+Testisin andmete lisamist eraldi kollektsioonis `testProducts`. MongoDB lubas lisada toote ilma nimeta, tekstina kirjutatud hinnaga, tühja dokumendi, uue väljaga toote ja negatiivse hinnaga toote. Korduva `_id` väärtusega dokumenti ei lubatud lisada, sest igal dokumendil peab olema unikaalne `_id` väärtus.
 
-## Database Structure
+## 5. Uurimisküsimused
 
-Database: ecommerce
+**1. Mis on database, collection ja document?**
 
-Collection: products
+Andmebaas salvestab andmeid, kollektsioon sisaldab dokumente ja dokument sisaldab ühe toote andmeid.
 
-Each product contains:
-- name (String)
-- category (String)
-- price (Number)
-- available (Boolean)
-- tags (Array)
-- specifications (Object)
-- createdAt (Date)
-- _id (ObjectId)
+**2. Mis vahe on JSON-il ja BSON-il?**
 
-## Testing Results
+JSON on tekstipõhine andmevorming. BSON on binaarne andmevorming, mida MongoDB kasutab andmete salvestamiseks.
 
-| Test | Result |
-|---|---|
-| Product without name | Accepted |
-| Price as text | Accepted |
-| Empty document | Accepted |
-| Duplicate _id | Rejected |
-| Additional field | Accepted |
-| Negative price | Accepted |
+**3. Milleks kasutatakse `_id` välja?**
 
-MongoDB allows different fields and data types by default. However, each document must have a unique `_id`.
+Seda kasutatakse dokumendi unikaalseks tuvastamiseks.
 
-## Research Questions
+**4. Kas dokumentidel peavad olema samad väljad?**
 
-### 1. What is a database, collection and document?
-A database stores information. A collection stores related documents. A document represents one individual record, such as a product.
+Ei pea. Dokumentidel võivad olla erinevad väljad.
 
-### 2. What is the difference between JSON and BSON?
-JSON is a text format used to store and exchange data. BSON is a binary format used by MongoDB. BSON supports additional data types, such as Date and ObjectId.
+**5. Kuidas lahendaksid sama ülesande relatsioonilises andmebaasis?**
 
-### 3. What is _id?
-_id is a unique identifier for every document. MongoDB creates it automatically if it is not provided.
+Looksин `products` tabeli, kus iga toode oleks eraldi rida ja andmed oleksid veergudes.
 
-### 4. Do all documents need the same fields?
-No. Documents in the same collection can have different fields.
+**6. Kuidas saab MongoDB-s vigaste andmete sisestamist takistada?**
 
-### 5. How would you do the same thing in a relational database?
-I would use tables, rows and columns. Each product would be stored as a row in a products table.
+Schema Validation'i abil saab määrata andmete sisestamise reeglid.
 
-### 6. How can you prevent invalid data in MongoDB?
-You can use schema validation to require fields and restrict data types and values.
+## 6. Kokkuvõte
 
-## Conclusion
-
-In this assignment, I learned how to create a MongoDB database, insert documents, find products, sort data, update documents, delete documents and test data validation.
+Töö käigus õppisin MongoDB-s dokumente lisama, otsima, muutma ja kustutama ning kasutama erinevaid andmetüüpe.
